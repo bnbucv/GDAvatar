@@ -78,4 +78,3 @@ If you find our paper or code useful in your research, please cite with the foll
 }
 ```
 
-Contact at jiaweizhang DOT fufu AT gmail DOT com for questions, comments and reporting bugs, or open a GitHub issue.
