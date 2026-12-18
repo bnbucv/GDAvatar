@@ -69,11 +69,4 @@ Install these dependencies only if running the corresponding baseline methods.
 pip install functorch==0.2.0
 ```
 
-**SplattingAvatar**
-
-```bash
-pip install libigl packaging pybind11
-pip install ./submodules/simple_phongsurf
-```
-
 After installation, follow the [data preparation instructions](download.md).
