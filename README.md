@@ -9,7 +9,7 @@
 
 ## Overview
 
-We propose a geometry-guided dynamic Gaussian framework for high-fidelity head avatar reconstruction from monocular videos. In the geometry stage, vertex-bound Gaussians are employed to refine personalized canonical head geometry. In the appearance stage, triangle-bound Gaussians model dynamic Gaussian attribute offsets through adaptive attention fusion of canonical and dynamic features, capturing fine-grained expression-dependent appearance details. Furthermore, a continuous editable Gaussian map is constructed to enable flexible and high-quality texture editing.
+Our framework consists of three stages. (A) Canonical Geometry Optimization employs vertex-bound Gaussians, and GeoNet predicts vertex offsets to personalize the canonical mesh. (B) Dynamic Appearance Modeling employs triangle-bound Gaussians, where a UV Offset Branch predicts Gaussian attribute offsets by integrating canonical priors and dynamic features. The two stages A and B are optimized progressively for high-fidelity avatar reconstruction. (C) Editable Gaussian Map Construction builds a continuous UV attribute map to support flexible appearance editing.
 
 <div align="center">
   <img src="media/frame.png" width="100%">
