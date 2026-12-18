@@ -1,111 +1,25 @@
-# FATE
+# GDAvatar: Geometry-Guided Dynamic Gaussian Head Avatars from Monocular Videos
 
-Code for "FATE: Full-head Gaussian Avatar with Textural Editing from Monocular Video" (FateAvatar).
+<div align="center">
+  <br>
 
-[Jiawei Zhang](https://zjwsite.github.io/)<sup>1</sup>, [Zijian Wu](https://github.com/Zijian-Wu)<sup>1</sup>, [Zhiyang Liang](https://github.com/ZhiyangLiang?tab=repositories)<sup>1</sup>, [Yicheng Gong](https://github.com/Gong-Yicheng)<sup>1</sup>, [Dongfang Hu]()<sup>2</sup>, [Yao Yao](https://yoyo000.github.io/)<sup>1</sup>, [Xun Cao](https://cite.nju.edu.cn/People/Faculty/20190621/i5054.html)<sup>1</sup>, and [Hao Zhu](http://zhuhao.cc/home/)<sup>1+</sup>
+[Project Page](https://bnbucv.github.io/GDAvatar/) / [Paper](#) / [Video](#)
 
-<sup>1</sup>Nanjing University, <sup>2</sup>OPPO
-
-<sup>+</sup>corresponding author
-
-[[Paper](https://arxiv.org/abs/2411.15604)] | [[中文文档](./doc-CN/README.md)] | [[Project Page](https://zjwfufu.github.io/FATE-page/)]
-
-> Reconstructing high-fidelity, animatable 3D head avatars from effortlessly captured monocular videos is a pivotal yet formidable challenge. Although significant progress has been made in rendering performance and manipulation capabilities, notable challenges remain, including incomplete reconstruction and inefficient Gaussian representation. To address these challenges, we introduce FATE — a novel method for reconstructing an editable full-head avatar from a single monocular video.  FATE integrates a sampling-based densification strategy to ensure optimal positional distribution of points, improving rendering efficiency.  A neural baking technique is introduced to convert discrete Gaussian representations into continuous attribute maps, facilitating intuitive appearance editing.  Furthermore, we propose a universal completion framework to recover non-frontal appearance, culminating in a 360$^\circ$-renderable 3D head avatar. FATE outperforms previous approaches in both qualitative and quantitative evaluations, achieving state-of-the-art performance.  To the best of our knowledge, FATE is the first animatable and 360$^\circ$ full-head monocular reconstruction method for a 3D head avatar.
-
-<div align=center>
-  <img src="./assets/teaser.jpg">
 </div>
 
-## Installation
+## Overview
 
-For compatibility reasons, we recommend running this repository in Linux. Installation on Windows 10 is also available, but you may encounter some issues like [this](https://github.com/cleardusk/3DDFA_V2/issues/12). We have done testing and development on RTX3090, RTX3080 and V100 GPUs. Please make sure your device support CUDA toolkit 11.6 or later.
+We propose a geometry-guided dynamic Gaussian framework for high-fidelity head avatar reconstruction from monocular videos. In the geometry stage, vertex-bound Gaussians are employed to refine personalized canonical head geometry. In the appearance stage, triangle-bound Gaussians model dynamic Gaussian attribute offsets through adaptive attention fusion of canonical and dynamic features, capturing fine-grained expression-dependent appearance details. Furthermore, a continuous editable Gaussian map is constructed to enable flexible and high-quality texture editing.
 
-- Clone this repository and create conda environment
+<div align="center">
+  <img src="media/frame.png" width="100%">
+</div>
 
-  ```
-  git clone https://github.com/zjwfufu/FateAvatar.git --recursive
-  
-  conda env create -f environment.yml
-  ```
+## Setup
 
-- Install 3DGS dependencies
+### [1. Installation](doc/installation.md)
 
-  ```
-  cd submodules
-  pip install ./diff-gaussian-rasterization
-  pip install ./simple-knn
-  cd ..
-  ```
-
-- Install PyTorch3D (We use PyTorch3D 0.7.7 in experiment)
-
-  ```
-  git clone https://github.com/facebookresearch/pytorch3d.git
-  cd pytorch3d && pip install .
-  ```
-
-- Some functional dependencies
-
-  ```
-  # for completion framework
-  pip install cmake dlib
-  
-  cd submodules/3DDFA_V2
-  bash build.sh	# you may need install manually in Win10
-  cd ..
-
-  # for rendering mesh
-  cd submodules/nvdiffrast
-  pip install .
-  cd ..
-  
-  # [Optional] for monogaussianavatar baseline
-  pip install functorch==0.2.0
-  
-  # [Optional] for splattingavatar baseline
-  pip install libigl packaging pybind11
-  
-  cd submodules/simple_phongsurf
-  pip install .
-  cd ..
-  ```
-
-- Download weights
-
-  | Model                        | Links                                                        |
-  | ---------------------------- | ------------------------------------------------------------ |
-  | FLAME2020                    | [generic_model.pkl](https://flame.is.tue.mpg.de/)            |
-  | SphereHead                   | [spherehead-ckpt-025000.pkl](https://cuhko365-my.sharepoint.com/:u:/g/personal/223010106_link_cuhk_edu_cn/EUU4STpe1p5HhLKIYgxuN6YBWNxVKac0WCXzoDLSJPn4RA?e=pOyGkK) |
-  | GFPGAN1.3                    | [GFPGANv1.3.pth](https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.3.pth) |
-  | VGG16 for Perpetual Loss     | [vgg16.pt](https://nvlabs-fi-cdn.nvidia.com/stylegan2-ada-pytorch/pretrained/metrics/vgg16.pt) |
-  | Landmark Detection from Dlib | [shape_predictor_68_face_landmarks.dat](https://github.com/italojs/facial-landmarks-recognition/blob/master/shape_predictor_68_face_landmarks.dat) |
-  | MODNet                       | [modnet_webcam_portrait_matting.ckpt](https://drive.google.com/drive/folders/1umYmlCulvIFNaqPjwod1SayFmSRHziyR) |
-  | Face Parsing                 | [79999_iter.pth](https://drive.google.com/file/d/154JgKpzCPW82qINcVieuPH3fZ2e0P812/view?usp=drive_open) |
-  | Parsing Net                  | [parsing_parsenet.pth](https://github.com/sczhou/CodeFormer/releases/download/v0.1.0/parsing_parsenet.pth) |
-
-## Data
-
-We support datasets from both [IMAvatar](https://github.com/zhengyuf/IMavatar) and [INSTA](https://github.com/Zielon/INSTA) preprocessing pipelines. For the layout of the IMAvatar dataset, please refer to [here](https://github.com/zjwfufu/FateAvatar/blob/130e3d00e4f8d6d512c792d141f109cb6f5d5da2/train/dataset.py#L127), and for the layout of the INSTA dataset, please refer to [here](https://github.com/zjwfufu/FateAvatar/blob/130e3d00e4f8d6d512c792d141f109cb6f5d5da2/train/dataset.py#L336). The `./data` folder should have the following structure:
-
-```
-.
-|-- insta
-|   |-- bala
-|   |-- obama
-|	|-- ....
-|-- imavatar
-    |-- yufeng
-    |-- person1
-    |-- ...
-```
-
-> [!NOTE]
-> For the IMAvatar dataset, we further applied [face-parsing](https://github.com/zllrunning/face-parsing.PyTorch) to remove clothing. For the INSTA dataset, we modified [this script](https://github.com/Zielon/INSTA/blob/3dc6f865e36c7a64632b85f99cc170891e51d44a/scripts/transforms.py#L44) to dump FLAME-related attributes.
-
-We use publicly available datasets from [INSTA](https://github.com/Zielon/INSTA), [PointAvatar](https://github.com/zhengyuf/PointAvatar/tree/master), [Emotalk3D](https://nju-3dv.github.io/projects/EmoTalk3D/). and [NerFace](https://github.com/gafniguy/4D-Facial-Avatars). To access the Emotalk3D dataset, please request [here](https://nju-3dv.github.io/projects/EmoTalk3D/static/license/LicenseAgreement_EmoTalk3D.pdf).
-
-*We provide processed datasets for two case: bala in INSTA and yufeng in IMAvatar in this [link](https://box.nju.edu.cn/f/5a502b0628bb477b8618/). ~~More processed datasets will be released soon.~~*
-
+### [2. Download](doc/download.md)
 
 
 ## Usage
@@ -220,9 +134,6 @@ python avatar_reenact.py \
 
 > [!NOTE]
 > Cross-reenactment can only be supported between source and target head avatars from the **same dataset type**.
-
-
-
 
 
 ## Cite
