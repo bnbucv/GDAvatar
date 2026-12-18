@@ -14,7 +14,7 @@ For the IMAvatar preprocessing pipeline, please refer to the [IMAvatar repositor
 
 ## 2. Download Preprocessed Examples
 
-GDAvatar provides preprocessed examples for two subjects: [INSTA](https://box.nju.edu.cn/d/d11709c346964436b316/) and [IMAvatar](https://box.nju.edu.cn/d/a605e4f7772646908796/).
+GDAvatar provides preprocessed processed datasets: [INSTA](https://box.nju.edu.cn/d/d11709c346964436b316/) and [IMAvatar](https://box.nju.edu.cn/d/a605e4f7772646908796/).
 
 ## 3. Organize the Dataset
 
