@@ -1,0 +1,75 @@
+dataset:
+  use_mean_expression: True
+  use_var_expression: True
+  canonical_pose: 0.2
+  use_background: False
+  load_images: True
+  img_res: [512, 512]
+  train:
+    subsample: 1
+  test:
+    subsample: 1
+
+loss:
+  rgb_type: 'l1'  # l2
+  scale_threshold: 9.0
+  weight:
+    geo_rgb_loss: 0.8 
+    geo_vgg_loss: 0.0  
+    geo_dssim_loss: 0.2  
+    geo_offset_loss: 10.0
+    geo_scale_loss: 10.0
+    geo_lpips_loss: 0
+    geo_laplacian_loss: 100000.0
+
+    app_rgb_loss: 1.0 
+    app_vgg_loss: 0.1   
+    app_dssim_loss: 0.0  
+    app_scale_loss: 0.1
+    app_lpips_loss: 0
+    app_rot_loss: 0
+    app_laplacian_loss: 100000.0
+    app_normal_loss: 0
+    app_flame_loss: 0
+
+    app_offset_scale_reg_loss: 0.01
+    app_offset_color_reg_loss: 0.001
+
+model:
+  tex_size: 256
+  normal_offset: 0 #0.05
+  delta_blendshape_shape_geo: False #True
+  delta_blendshape_pose_geo: False #True
+  delta_blendshape_shape: True
+  delta_blendshape_pose: True
+  delta_vertex: False #True
+  resize_scale: True
+
+training:
+  geo_adjust_epochs:  10 #25 
+  # geo_adjust_steps:   100000 #80000
+  feature_dc_lr:      0.0025
+  opacity_lr:         0.05
+  scaling_lr:         0.005
+  rotation_lr:        0.001
+  offset_lr:          0.0016
+  delta_shapedirs_lr: 0.00001
+  delta_posedirs_lr:  0.00001
+  mesh_lr:            0.0001 #0.001
+
+  dual_branch_lr: 0.0001
+  # Gaussian maintainer
+  opacity_reset_interval: 10000000 #60000
+  densify_interval:       3000
+  prune_interval:         2000
+  min_opacity:            0.005
+  increase_num:           1000
+  max_points_num:         200000
+  # optimize flame coefficients in imavatar dataset
+  tracking_lr: 0.0005
+  epochs:
+    imavatar: 50
+    insta: 40 #10
+    4dface: 10
+    finetune: 40  # 40 for insta dataset, 50 for imavatar
+
