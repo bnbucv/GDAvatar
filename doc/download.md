@@ -14,9 +14,7 @@ For the IMAvatar preprocessing pipeline, please refer to the [IMAvatar repositor
 
 ## 2. Download Preprocessed Examples
 
-FateAvatar provides preprocessed examples for two subjects: `bala` (INSTA) and `yufeng` (IMAvatar).
-
-[Download Preprocessed Data](https://box.nju.edu.cn/f/5a502b0628bb477b8618/)
+GDAvatar provides preprocessed examples for two subjects: [INSTA](https://box.nju.edu.cn/d/d11709c346964436b316/) and [IMAvatar](https://box.nju.edu.cn/d/a605e4f7772646908796/).
 
 ## 3. Organize the Dataset
 
