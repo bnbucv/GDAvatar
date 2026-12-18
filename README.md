@@ -24,116 +24,49 @@ Our framework consists of three stages. (A) Canonical Geometry Optimization empl
 
 ## Usage
 
-Train the head avatar from monocular video using the following command:
+### Configuration
 
-```
-python train_mono_avatar.py \
-    --model_name <MODEL_NAME> \
-    --config <CONFIG_PATH> \ 
-    --root_path <DATASET_PATH> \
-    --workspace <EXP_DIR> \
-    --name <EXP_NAME>
-    [--resume]
-```
+Before running the scripts, specify the dataset paths, GPU device, 
+and workspace according to your environment.
 
-- `--model_name`
+| Argument | Description |
+| --- | --- |
+| `CUDA_VISIBLE_DEVICES` | GPU device ID. |
+| `--model_name` | Avatar model name (`GDAvatar`). |
+| `--config` | Path to the configuration file. |
+| `--root_path` | Path to the source dataset. |
+| `--dst_path` | Path to the target dataset for reenactment. |
+| `--workspace` | Directory for saving or loading model checkpoints and results. |
+| `--name` | Experiment name. |
 
-  The head avatar reconstruction methods we provide are: `["FateAvatar", "GaussianAvatars", "FlashAvatar", "SplattingAvatar", "MonoGaussianAvatar"]`.
+### 1. Training
 
-- `--config`
-
-  The configuration files can be found in the `./config`, where we provide YAML files for each method.
-
-- `--root_path`
-
-  The dataset path, please ensure that the path string includes `imavatar` or `insta` to specify which dataset type to be loaded.
-
-- `--workspace`
-
-  The experiment save path. Training logs, snapshots, checkpoints, and various media will be organized under this directory.
-
-- `--name`
-
-​	The identifier for each experiment.
-
-- `--resume`
-
-​	Enable to train from existing checkpoint from `workspace`.
-
-
-
-Perform neural baking on the trained head avatar using the following command:
-
-```
-python train_neural_baking.py \
-    --config <CONFIG_PATH> \ 
-    --root_path <DATASET_PATH> \
-    --workspace <EXP_DIR> \
-    --name <EXP_NAME> \
-    [--use_full_head_resume]
-```
-
-> [!NOTE]
-> Neural baking is only available in `FateAvatar`.
-
-- `--use_full_head_resume`
-
-  If is True, it will bake the checkpoint processed through completion framework from `--workspace`.
-
-A training example is shown below:
+To reconstruct a personalized head avatar and generate an editable 
+Gaussian representation, run:
 
 ```bash
-MODEL_NAME="FateAvatar"
-CONFIG_PATH="./config/fateavatar.yaml"
-DATASET_PATH="./data/insta/bala"
-EXP_DIR="./workspace/insta/bala"
-EXP_NAME="fateavatar_insta_bala"
-
-python train_mono_avatar.py --model_name $MODEL_NAME --config $CONFIG_PATH --root_path $DATASET_PATH \
-    --workspace $EXP_DIR --name $EXP_NAME
-
-
-python train_neural_baking.py --config $CONFIG_PATH --root_path $DATASET_PATH \
-    --workspace $EXP_DIR --name $EXP_NAME
+bash run.sh
 ```
 
-For the baked avatar, we provide a script for textural editing. You can also customize additional editing items in `./edit_assets`:
+### 2. Rendering
 
-```
-python avatar_edit_baked.py \
-    --config <CONFIG_PATH> \ 
-    --root_path <DATASET_PATH> \
-    --workspace <EXP_DIR> \
-    --name <EXP_NAME> \
-    [--use_full_head_resume]
+To render a trained avatar using its original motion sequence, run:
+
+```bash
+bash render.sh
 ```
 
-- `--use_full_head_resume`
+### 3. Cross-Identity Reenactment
 
-  If is True, it will edit on the **baked** full-head checkpoint from `--workspace`.
+To animate a trained source avatar using the motion of a target 
+subject, run:
 
-We also provide a script for cross-reenactment:
-
-```
-python avatar_reenact.py \
-    --config <CONFIG_PATH> \
-    --model_name <MODEL_NAME> \
-    --root_path <ROOT_PATH>
-    --dst_path <DATASET_PATH> \
-    --workspace <EXP_DIR> \
-    --name <EXP_NAME> \
+```bash
+bash cross.sh
 ```
 
-- `--root_path`:
-  
-  Path to the source head avatar dataset.
-
-- `--dst_path`:
-
-  Path to the target head avatar dataset.
-
-> [!NOTE]
-> Cross-reenactment can only be supported between source and target head avatars from the **same dataset type**.
+For rendering and reenactment, make sure that `--workspace` and 
+`--name` match those used during training.
 
 
 ## Cite
@@ -141,11 +74,7 @@ python avatar_reenact.py \
 If you find our paper or code useful in your research, please cite with the following BibTex entry:
 
 ```bibtex
-@inproceedings{zhang2025fate,
-      title={FATE: Full-head Gaussian Avatar with Textural Editing from Monocular Video}, 
-      author={Zhang, Jiawei and Wu, Zijian and Liang, Zhiyang and Gong, Yicheng and Hu, Dongfang and Yao, Yao and Cao, Xun and Zhu, Hao},
-      booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}
-      year={2025},
+@inproceedings{....
 }
 ```
 
