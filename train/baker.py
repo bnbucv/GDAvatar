@@ -18,7 +18,7 @@ from    train.dataset   import FaceDataset
 from    train.loss      import BaseLoss
 
 from    model.uv_decoder   import UVDecoder
-from    model.fateavatar   import FateAvatar
+from    model.gdavatar   import GDAvatar
 
 from    tools.gs_utils.sh_utils import C0
 from    tools.util import EasyDict
@@ -35,7 +35,7 @@ class UVBaker(Trainer):
         name:           str,
         cfg:            EasyDict,
         model:          UVDecoder,
-        avatar:         FateAvatar,
+        avatar:         GDAvatar,
         device:         device,
         train_dataset:  FaceDataset,
         test_dataset:   FaceDataset,
@@ -374,7 +374,7 @@ class UVBaker(Trainer):
 
     def bake_step(self, input_data, ground_truth):
 
-        output_data  = self.model(input_data) #调用 应该进的fateavatar训练指令一的那个流程？
+        output_data  = self.model(input_data) #调用 
         render_image = output_data['rgb_image']
         gt_image     = ground_truth['rgb']
 
@@ -502,7 +502,7 @@ class UVEditor(Trainer):
         name:           str,
         cfg:            EasyDict,
         model:          UVDecoder,
-        avatar:         FateAvatar,
+        avatar:         GDAvatar,
         device:         device,
         train_dataset:  FaceDataset,
         test_dataset:   FaceDataset,

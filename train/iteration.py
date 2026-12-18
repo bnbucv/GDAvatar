@@ -2,14 +2,14 @@ import torch
 
 from tools.util import EasyDict
 
-from model.fateavatar                   import FateAvatar
+from model.gdavatar                   import GDAvatar
 from model.baseline.flashavatar         import FlashAvatar
 from model.baseline.gaussianavatars     import GaussianAvatars
 from model.baseline.monogaussianavatar  import MonoGaussianAvatar
 from model.baseline.splattingavatar     import SplattingAvatar
 
 from train.loss                         import (
-    FateAvatarLoss,
+    GDAvatarLoss,
     FlashAvatarLoss,
     GaussianAvatarsLoss,
     MonoGaussianAvatarLoss,
@@ -21,10 +21,10 @@ from torchvision.transforms.functional import to_pil_image
 
 #-------------------------------------------------------------------------------#
 
-def iteration_step_fateavatar(input_data:       dict,
+def iteration_step_gdavatar(input_data:       dict,
                               ground_truth:     dict,
-                              model:            FateAvatar,
-                              criterions:       FateAvatarLoss,
+                              model:            GDAvatar,
+                              criterions:       GDAvatarLoss,
                               optimizers_group: dict,
                               cfg:              EasyDict,
                               global_step:      int,

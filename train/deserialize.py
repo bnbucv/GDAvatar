@@ -4,7 +4,7 @@ import torch
 
 #-------------------------------------------------------------------------------#
 
-def deserialize_checkpoints_fateavatar(self, checkpoint_dict):
+def deserialize_checkpoints_gdavatar(self, checkpoint_dict):
 
     # --- separate gaussian attributes, since 'load_state_dict' can not handle it directly --- #
     gaussian_attributes = ['_offset', '_features_dc', '_features_rest', 

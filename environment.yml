@@ -1,4 +1,4 @@
-name: fate
+name: gdavatar
 channels:
   - pytorch
   - defaults

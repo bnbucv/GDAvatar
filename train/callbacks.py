@@ -4,14 +4,14 @@ from train.dataset                      import (
 )
 
 from train.loss                         import (
-        FateAvatarLoss,
+        GDAvatarLoss,
         FlashAvatarLoss,
         GaussianAvatarsLoss,
         MonoGaussianAvatarLoss,
         SplattingAvatarLoss
 )
 
-from model.fateavatar                   import FateAvatar
+from model.gdavatar                   import GDAvatar
 from model.baseline.flashavatar         import FlashAvatar
 from model.baseline.gaussianavatars     import GaussianAvatars
 from model.baseline.monogaussianavatar  import MonoGaussianAvatar
@@ -24,7 +24,7 @@ DatasetCallbacks = {
 }
 
 ModelCallbacks = {
-    'FateAvatar':                       FateAvatar,
+    'GDAvatar':                       GDAvatar,
     'FlashAvatar':                      FlashAvatar,
     'GaussianAvatars':                  GaussianAvatars,
     'MonoGaussianAvatar':               MonoGaussianAvatar,
@@ -32,7 +32,7 @@ ModelCallbacks = {
 }
 
 LossCallbacks = {
-    'FateAvatar':                       FateAvatarLoss,
+    'GDAvatar':                       GDAvatarLoss,
     'FlashAvatar':                      FlashAvatarLoss,
     'GaussianAvatars':                  GaussianAvatarsLoss,
     'MonoGaussianAvatar':               MonoGaussianAvatarLoss,

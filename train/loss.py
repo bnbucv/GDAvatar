@@ -66,7 +66,7 @@ class BaseLoss(nn.Module):
     
 # ------------------------------------------------------------------------------- #
 
-class FateAvatarLoss(BaseLoss):
+class GDAvatarLoss(BaseLoss):
 
     @dataclass
     class Params:
@@ -797,5 +797,5 @@ class UVDecoderLoss(BaseLoss):
 # ------------------------------------------------------------------------------- #
 
 LossClass = Union[
-    FateAvatarLoss, FlashAvatarLoss, SplattingAvatarLoss, GaussianAvatarsLoss, MonoGaussianAvatarLoss
+    GDAvatarLoss, FlashAvatarLoss, SplattingAvatarLoss, GaussianAvatarsLoss, MonoGaussianAvatarLoss
 ]

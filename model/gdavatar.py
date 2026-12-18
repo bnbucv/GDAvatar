@@ -40,7 +40,7 @@ from tools.uv_utils import PositionMapGenerator, load_uv_region_masks
 from networks.dual_branch import DualBranchUNet
 #-------------------------------------------------------------------------------#
 
-class FateAvatar(nn.Module):
+class GDAvatar(nn.Module):
     def __init__(
             self,
             shape_params,
@@ -271,79 +271,6 @@ class FateAvatar(nn.Module):
         self.register_buffer('verts_sampling', verts_sampling)  # 注册 verts_sampling buffer，用于初始化 Gaussian 点
 
 
-        # #细分后
-        # # verts = verts.cuda()
-        # verts_upsample = self.flame.upsample_mesh(verts.cuda())
-        # face_upsampled = self.flame.subdivider_list[-1]._subdivided_faces.cpu().numpy()
-        # uvcoords_upsample, uvfaces_upsample = self.flame.subdivide_mesh_and_uv(uvcoords, uvfaces)
-
-        # face_index_upsample, bary_coords_upsample = uniform_sampling_barycoords(   # 2️⃣ 在网格表面均匀采样 UV 坐标 - 使用 barycentric coordinates 对每个面进行均匀采样
-        #     num_points    = self.uv_resolution * self.uv_resolution,  # 采样点数量
-        #     tex_coord     = uvcoords_upsample,
-        #     uv_faces      = uvfaces_upsample
-        # )#到这一步，知道了采样点在哪个三角面片上，在三角面片的哪个位置
-
-        # uvcoords_sample_upsample = reweight_uvcoords_by_barycoords( # 3️⃣ 根据 barycentric weights 重算 UV 坐标
-        #     uvcoords    = uvcoords_upsample,
-        #     uvfaces     = uvfaces_upsample,
-        #     face_index  = face_index_upsample,
-        #     bary_coords = bary_coords_upsample
-        # )#上一步函数得到了三角面片和在三角面片的位置，现在要算出这个点的UV坐标
-        
-        # uvcoords_sample_upsample = uvcoords_sample_upsample[...,:2]  # 只保留 U、V 两个通道
-        # # 4️⃣ 将模板信息注册为 buffer
-        # self.register_buffer('uvcoords_upsample', uvcoords_upsample)  # 原始顶点 UV-每个顶点在贴图上的坐标（二维坐标 U,V）
-        # self.register_buffer('uvfaces_upsample', uvfaces_upsample)  # 面对应 UV 索引-每个三角面用哪几个 UV 顶点表示
-        # self.register_buffer('face_index_upsample', face_index_upsample)  # 采样点对应的面索引-从三角面上随机/均匀采样的点属于哪个面
-        # self.register_buffer('bary_coords_upsample', bary_coords_upsample)  # 采样点对应的 barycentric weights-采样点在三角形里的权重，用三角形的三个顶点坐标乘以这个权重就能得到点的真实位置
-        # self.register_buffer('uvcoords_sample_upsample', uvcoords_sample_upsample) # 采样点 UV 坐标-每个采样点在贴图上的 UV 坐标
-
-        # #----------------   sample points in template mesh  ----------------#
-        # verts_sampling_upsample = reweight_verts_by_barycoords(  # 5️⃣ 计算采样点实际3D坐标
-        #     verts         = verts_upsample.unsqueeze(0).to(verts.device),
-        #     faces         = torch.as_tensor(face_upsampled, device=verts.device),
-        #     face_index    = face_index_upsample,
-        #     bary_coords   = bary_coords_upsample
-        # )
-    
-        # self.register_buffer('verts_sampling_upsample', verts_sampling_upsample)  # 注册 verts_sampling buffer，用于初始化 Gaussian 点
-
-
-    
-    # def _register_init_gaussian(self): #初始化 Gaussian 点的属性，用于 FateAvatar 的头部表示。-Gaussian 点直接绑定到 verts_sampling（顶点采样点）上。
-    #     # 1️⃣ 点数量
-    #     self.num_points = self.verts_sampling.shape[1]  # verts_sampling: [1, N, 3]
-    #     # 2️⃣ 初始化 Gaussian 属性
-    #     #--------- Gaussian attribute initialization ---------#
-    #     init_rgb = inverse_sigmoid(torch.Tensor([0.5, 0.5, 0.5]))[None, ...].float()
-    #     init_rgb = init_rgb.repeat_interleave(self.num_points, dim=0).to(self.device)
-    #     features = torch.zeros((init_rgb.shape[0], 3, (self.max_sh_degree + 1) ** 2)).float().to(self.device)
-    #     features[:, :3, 0 ] = init_rgb
-    #     features[:, 3:, 1:] = 0.0
-    #     scales      = self.scale_init[...,None].repeat(self.num_points, 3).to(self.device) # 尺度（scale）初始化，每个点用 scale_init
-    #     rots        = torch.zeros((self.num_points, 4), device=self.device) # 旋转初始化: 单位四元数 [1,0,0,0] 表示无旋转
-    #     rots[:, 0]  = 1
-    #     # opacities = inverse_sigmoid(0.1 * torch.ones((self.num_points, 1), dtype=torch.float, device=self.device))  # 透明度初始化：小值 0.1（先 inverse sigmoid）
-    #     opacities = torch.ones((self.num_points,1)).float().cuda() 
-    #     offset = torch.zeros((self.num_points, 1), device=self.device) # 点偏移初始化为 0
-    #     # 3️⃣ 注册为可训练参数
-    #     self._offset        = nn.Parameter(offset.requires_grad_(True))
-    #     # self._offset        = offset
-    #     self._features_dc   = nn.Parameter(features[:,:,0:1].transpose(1, 2).contiguous().requires_grad_(True))
-    #     self._features_rest = nn.Parameter(features[:,:,1:].transpose(1, 2).contiguous().requires_grad_(True))
-    #     self._scaling       = nn.Parameter(scales.requires_grad_(True))
-    #     # self._rotation      = nn.Parameter(rots.requires_grad_(True))
-    #     # self._opacity       = nn.Parameter(opacities.requires_grad_(True))
-    #     self._rotation      = rots
-    #     self._opacity       = opacities
-
-    #     # 4️⃣ 辅助张量
-    #     self.max_radii2D        = torch.zeros((self.num_points), device=self.device)
-    #     self.xyz_gradient_accum = torch.zeros((self.num_points, 1), device=self.device)
-    #     self.denom              = torch.zeros((self.num_points, 1), device=self.device)
-    #     # 5️⃣ 可视化 densification 的标志
-    #     # to visualize densification points
-    #     self.sample_flag        = torch.zeros((self.num_points), device=self.device)
     def _register_init_gaussian(self): #geo阶段init
 
         self.num_points_mesh = self.flame.vertex_num_upsampled  # verts_sampling: [1, N, 3]

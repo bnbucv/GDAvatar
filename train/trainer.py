@@ -24,21 +24,21 @@ from train.optim        import (
         register_optimizer_group_flashavatar,
         register_optimizer_gruop_gaussianavatars,
         register_optimizer_group_monogaussianavatar,
-        register_optimizer_group_fateavatar,
+        register_optimizer_group_gdavatar,
         register_optimizer_group_splattingavatar,
     )
 from train.iteration    import (
         iteration_step_flashavatar,
         iteration_step_gaussianavatars,
         iteration_step_monogaussianavatar,
-        iteration_step_fateavatar,
+        iteration_step_gdavatar,
         iteration_step_splattingavatar,
     )
 from train.deserialize  import (
         deserialize_checkpoints_flashavatar,
         deserialize_checkpoints_gaussianavatars,
         deserialize_checkpoints_monogaussianavatar,
-        deserialize_checkpoints_fateavatar,
+        deserialize_checkpoints_gdavatar,
         deserialize_checkpoints_splattingavatar,
     )
 
@@ -77,7 +77,7 @@ class Trainer(BaseTrainer):
         self.model_name     = model.__class__.__name__
 
         self.optimizer_callbacks_hooks = {
-            'FateAvatar':           register_optimizer_group_fateavatar,
+            'GDAvatar':           register_optimizer_group_gdavatar,
             'FlashAvatar':          register_optimizer_group_flashavatar,
             'GaussianAvatars':      register_optimizer_gruop_gaussianavatars,
             'MonoGaussianAvatar':   register_optimizer_group_monogaussianavatar,
@@ -85,7 +85,7 @@ class Trainer(BaseTrainer):
         }
 
         self.iteration_callbacks_hooks = {
-            'FateAvatar':           iteration_step_fateavatar,
+            'GDAvatar':           iteration_step_gdavatar,
             'FlashAvatar':          iteration_step_flashavatar,
             'GaussianAvatars':      iteration_step_gaussianavatars,
             'MonoGaussianAvatar':   iteration_step_monogaussianavatar,
@@ -93,7 +93,7 @@ class Trainer(BaseTrainer):
         }
 
         self.deserialize_callbacks_hooks = {
-            'FateAvatar':           deserialize_checkpoints_fateavatar,
+            'GDAvatar':           deserialize_checkpoints_gdavatar,
             'FlashAvatar':          deserialize_checkpoints_flashavatar,
             'GaussianAvatars':      deserialize_checkpoints_gaussianavatars,
             'MonoGaussianAvatar':   deserialize_checkpoints_monogaussianavatar,
@@ -228,7 +228,7 @@ class Trainer(BaseTrainer):
             # re-init visible point
             self.model.visible_points = torch.zeros(self.model.pc.points.shape[0]).bool().to(self.device)  
         # ----------- 其他 Gaussian Avatar（不做 densify） ----------- #    
-        elif self.model_name in ['FateAvatar', 'SplattingAvatar', 'GaussianAvatars']:
+        elif self.model_name in ['GDAvatar', 'SplattingAvatar', 'GaussianAvatars']:
             self.log("cur points: {}".format(self.model.num_points))
 
         pbar.close() # 关闭进度条
@@ -654,7 +654,7 @@ class Trainer(BaseTrainer):
         if epoch <=  self.cfg.training.geo_adjust_epochs:
             output_data_vis = self.model.visualization_geo(input_data) # visualization() 一般会返回各种中间渲染结果
 
-            if self.model_name == 'FateAvatar':
+            if self.model_name == 'GDAvatar':
 
                 gt_image        = ground_truth['rgb'] # 真实图像
                 pred_image      = output_data_vis['rgb_image'] # 渲染图像（最终输出）
@@ -722,7 +722,7 @@ class Trainer(BaseTrainer):
         else:
             output_data_vis = self.model.visualization_app(input_data) # visualization() 一般会返回各种中间渲染结果
 
-            if self.model_name == 'FateAvatar':
+            if self.model_name == 'GDAvatar':
 
                 gt_image        = ground_truth['rgb'] # 真实图像
                 pred_image      = output_data_vis['rgb_image'] # 渲染图像（最终输出）
@@ -792,7 +792,7 @@ class Trainer(BaseTrainer):
 
         output_data_vis = self.model.visualization(input_data)
 
-        if self.model_name == 'FateAvatar':
+        if self.model_name == 'GDAvatar':
 
             gt_image        = ground_truth['rgb']
             pred_image      = output_data_vis['rgb_image']

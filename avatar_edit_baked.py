@@ -36,7 +36,7 @@ if __name__ == "__main__":
 
     opt = parser.parse_args()
 
-    opt.model_name = "FateAvatar"   # neural baking only support in FateAvatar
+    opt.model_name = "GDAvatar"   # neural baking only support in GDAvatar
 
     seed_everything(opt.seed)
 

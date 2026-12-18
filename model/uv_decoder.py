@@ -14,7 +14,7 @@ from pytorch3d.transforms import (
     quaternion_multiply,
 )
 
-from model.fateavatar   import FateAvatar
+from model.gdavatar   import GDAvatar
 
 from volume_rendering.render_3dgs       import render
 from volume_rendering.gaussian_model    import GaussianModel
@@ -208,7 +208,7 @@ class UVSampling(nn.Module):
 
 class UVDecoder(UVSampling):
     def __init__(self,
-                 avatar_model:  FateAvatar,  # 输入的Avatar模型（包含高斯或mesh等信息）
+                 avatar_model:  GDAvatar,  # 输入的Avatar模型（包含高斯或mesh等信息）
                  decode_type:   str = 'UNet', # 解码器类型（UNet / decode_only / feature_map）
                  bake_type:     list = ['color', 'opacity'], # 要烘焙的属性（默认颜色+透明度）
             ):
@@ -286,7 +286,7 @@ class UVDecoder(UVSampling):
             raise NotImplementedError(f"Unsupported decode_type: {decode_type}")
 
     @torch.no_grad()
-    def _parsing_avatar_model(self, avatar_model: FateAvatar):
+    def _parsing_avatar_model(self, avatar_model: GDAvatar):
 
         device = avatar_model.device
 

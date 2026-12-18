@@ -107,7 +107,7 @@ def construct_model( #根据给定的配置和选项初始化 Avatar 模型。
     else: # 如果两者都没有，则报错
         raise ValueError("Either 'dataset' or 'identity_dict' must be provided.")
     
-    return ModelCallbacks[opt.model_name]( # 初始化模型 - 动态选择模型类（例如 FateAvatar / FlashAvatar / GaussianAvatar）
+    return ModelCallbacks[opt.model_name]( # 初始化模型 - 动态选择模型类（例如 GDAvatar / FlashAvatar / GaussianAvatar）
         shape_params            = shape_params,   # FLAME shape 参数
         img_res                 = img_res,  # 图像分辨率
         canonical_expression    = canonical_expression,  # canonical 表情

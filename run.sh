@@ -1,8 +1,8 @@
 #!/bin/bash
 export CUDA_VISIBLE_DEVICES=0
 
-MODEL_NAME="FateAvatar"
-CONFIG_PATH="./config/fateavatar.yaml"
+MODEL_NAME="GDAvatar"
+CONFIG_PATH="./config/gdavatar.yaml"
 
 DATA_ROOT="/media/work/E/data_sl/FateAvatar/data/insta"
 OUTPUT_ROOT="./output/test"
@@ -59,10 +59,10 @@ done
 
 # cross
 # python avatar_reenact.py \
-#     --config ./config/fateavatar.yaml \
-#     --model_name FateAvatar \
-#     --root_path /media/work/E/data_sl/FateAvatar/data/insta/wojtek_1 \
-#     --dst_path /media/work/E/data_sl/FateAvatar/data/insta/justin \
+#     --config ./config/gdavatar.yaml \
+#     --model_name GDAvatar \
+#     --root_path /media/work/E/data_sl/GDAvatar/data/insta/wojtek_1 \
+#     --dst_path /media/work/E/data_sl/GDAvatar/data/insta/justin \
 #     --workspace ./output/test_pose_optimize/wojtek_1 \
 #     --name wojtek_1
 
@@ -71,9 +71,9 @@ done
 # # re
 # export CUDA_VISIBLE_DEVICES=0
 # python avatar_reenact.py \
-#     --config ./config/fateavatar.yaml \
-#     --model_name FateAvatar \
-#     --root_path /media/work/E/data_sl/FateAvatar/data/insta/bala \
-#     --dst_path /media/work/E/data_sl/FateAvatar/data/insta/bala \
+#     --config ./config/gdavatar.yaml \
+#     --model_name GDAvatar \
+#     --root_path /media/work/E/data_sl/GDAvatar/data/insta/bala \
+#     --dst_path /media/work/E/data_sl/GDAvatar/data/insta/bala \
 #     --workspace /media/work/E/data_sl/fate/626/output/test1_xiuzheng_uv/bala \
 #     --name 01

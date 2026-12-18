@@ -1,6 +1,6 @@
 import torch.optim as optim
 
-from model.fateavatar                   import FateAvatar
+from model.gdavatar                   import GDAvatar
 from model.baseline.flashavatar         import FlashAvatar
 from model.baseline.gaussianavatars     import GaussianAvatars
 from model.baseline.monogaussianavatar  import MonoGaussianAvatar
@@ -8,7 +8,7 @@ from model.baseline.splattingavatar     import SplattingAvatar
 
 # ------------------------------------------------------------------------------- #
 
-def register_optimizer_group_fateavatar(model: FateAvatar, cfg):
+def register_optimizer_group_gdavatar(model: GDAvatar, cfg):
 
     optimizer_group = {}
 

@@ -13,7 +13,7 @@ from rich.console import Console
 from tools.util         import EasyDict, load_to_gpu
 
 from train.deserialize  import (
-    deserialize_checkpoints_fateavatar,
+    deserialize_checkpoints_gdavatar,
     deserialize_checkpoints_flashavatar,
     deserialize_checkpoints_gaussianavatars,
     deserialize_checkpoints_monogaussianavatar,
@@ -67,7 +67,7 @@ class Loader(object):
         self.mesh_colors    = torch.tensor([1, 1, 1, 0.5])
 
         self.deserialize_callbacks_hooks = {
-            'FateAvatar':           deserialize_checkpoints_fateavatar,
+            'GDAvatar':           deserialize_checkpoints_gdavatar,
             'FlashAvatar':          deserialize_checkpoints_flashavatar,
             'GaussianAvatars':      deserialize_checkpoints_gaussianavatars,
             'MonoGaussianAvatar':   deserialize_checkpoints_monogaussianavatar,
