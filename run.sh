@@ -4,15 +4,15 @@ export CUDA_VISIBLE_DEVICES=0
 MODEL_NAME="GDAvatar"
 CONFIG_PATH="./config/gdavatar.yaml"
 
-DATA_ROOT="/media/work/E/data_sl/FateAvatar/data/insta"
-OUTPUT_ROOT="./output/test"
+DATA_ROOT="/path/to/your/data/insta"
+OUTPUT_ROOT="./output"
 
 DATASETS=(
     bala
+    wojtek_1
 )
 
-
-#命令一
+# Head avatar reconstruction
 for DATASET_NAME in "${DATASETS[@]}"; do
 
     DATASET_PATH="${DATA_ROOT}/${DATASET_NAME}"
@@ -26,7 +26,7 @@ for DATASET_NAME in "${DATASETS[@]}"; do
 
 done
 
-#命令二
+# Editable Gaussian map generation
 for DATASET_NAME in "${DATASETS[@]}"; do
 
     DATASET_PATH="${DATA_ROOT}/${DATASET_NAME}"
@@ -39,7 +39,7 @@ for DATASET_NAME in "${DATASETS[@]}"; do
 
 done
 
-#命令三
+# Texture editing
 for DATASET_NAME in "${DATASETS[@]}"; do
 
     DATASET_PATH="${DATA_ROOT}/${DATASET_NAME}"
@@ -51,29 +51,3 @@ for DATASET_NAME in "${DATASETS[@]}"; do
         --name 01
 
 done
-
-
-# # 交叉重演 --root_path 源数据集 --dst_path目标数据集
-
-# export CUDA_VISIBLE_DEVICES=1
-
-# cross
-# python avatar_reenact.py \
-#     --config ./config/gdavatar.yaml \
-#     --model_name GDAvatar \
-#     --root_path /media/work/E/data_sl/GDAvatar/data/insta/wojtek_1 \
-#     --dst_path /media/work/E/data_sl/GDAvatar/data/insta/justin \
-#     --workspace ./output/test_pose_optimize/wojtek_1 \
-#     --name wojtek_1
-
-
-
-# # re
-# export CUDA_VISIBLE_DEVICES=0
-# python avatar_reenact.py \
-#     --config ./config/gdavatar.yaml \
-#     --model_name GDAvatar \
-#     --root_path /media/work/E/data_sl/GDAvatar/data/insta/bala \
-#     --dst_path /media/work/E/data_sl/GDAvatar/data/insta/bala \
-#     --workspace /media/work/E/data_sl/fate/626/output/test1_xiuzheng_uv/bala \
-#     --name 01
